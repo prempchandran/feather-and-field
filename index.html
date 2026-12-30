@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feather &amp; Field: learn the birds of Singapore</title>
+<meta name="description" content="A bird-learning game. Notebook pages ink in as you remember each bird, and fade as you forget. Designed by Prem Chandran.">
+<meta property="og:title" content="Feather &amp; Field"><meta property="og:description" content="Learn 20 common birds of Singapore, one notebook page at a time.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@500;700&display=swap">
+<style>
+/* VOICE everyday learning game: warm, outdoorsy, a little playful; morning-sky palette
+   IDEA a birder's field notebook: paper pages taped in, inked in your mentor's colour, a void-deck skyline outside
+   PICTURE an illustrated HDB-and-rain-tree skyline with perched birds; below it the notebook of 20 taped pages
+   COLOUR deep canopy green ground for the hero, warm paper pages, oriole yellow buttons, each mentor's own ink
+   TYPE Outfit for titles, Atkinson Hyperlegible for text, Caveat for the mentor's handwriting
+   LAYOUT hero: note + today's walk over the skyline; then the page grid; phone stacks in that order */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#0d1126);--ink:light-dark(#14233a,#e8ebf7);--mute:light-dark(#57667a,#a3abcc);--line:light-dark(#d9e1ea,#272e55);--card:light-dark(#ffffff,#161c3b);--paper:#fffdf7;--pink:#1b2533;--sky1:light-dark(#d7e9f6,#10163a);--sky2:light-dark(#fbe1cc,#2b2454);--hink:light-dark(#14233a,#eef0fb);--bldg:light-dark(#b9c8d9,#222a57);--win:light-dark(#a5b7cb,#2c3469);--lit:light-dark(#a5b7cb,#f6c40c);--t1:light-dark(#86b998,#1c3d44);--t2:light-dark(#93c4a3,#21464c);--t3:light-dark(#74a988,#18363c);--t4:light-dark(#a3d0b0,#26505a);--trunk:light-dark(#6a8574,#122a2e);--perch:light-dark(#3d4b60,#070a1c);--sun:light-dark(#ffd7a6,#efe8c8);--yel:#f6c40c;--yel2:#c79a00;--blue:light-dark(#1268a6,#62b2ec);--good:light-dark(#1b7f4b,#5fd39a);--bad:light-dark(#c0392b,#ff8a7a);--gold:#c4901a;--m:#1f6b43}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(24px,4vw,30px);font-weight:800}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:800}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+button,input,select,textarea{font:inherit;font-size:16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
+.top{background:var(--sky1);color:var(--hink)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:36px;height:36px;flex:none}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.chip{border:1px solid color-mix(in srgb,var(--hink) 28%,transparent);border-radius:99px;padding:6px 12px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--m);box-shadow:0 0 0 2px #fff}
+.tbtn{background:color-mix(in srgb,var(--card) 55%,transparent);color:var(--hink);border:1px solid color-mix(in srgb,var(--hink) 30%,transparent);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.tbtn:hover{background:var(--card)}
+.btn{background:var(--yel);color:#1c1704;border:0;border-radius:12px;padding:12px 22px;min-height:48px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--yel2)}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--yel2)}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:700}
+.ghost:hover{border-color:var(--m)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.page:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero{position:relative;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 100%);color:var(--hink);padding:22px 0 132px;overflow:hidden}
+.sky{position:absolute;left:0;right:0;bottom:-1px;height:130px;width:100%;pointer-events:none}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.note{position:relative;background:var(--paper);color:var(--pink);border-radius:6px 6px 14px 6px;padding:26px 24px 18px;box-shadow:0 14px 30px -18px rgba(0,0,0,.6);display:grid;gap:8px;align-content:start;background-image:linear-gradient(90deg,transparent 46px,color-mix(in srgb,var(--m) 35%,transparent) 46px 47px,transparent 47px),repeating-linear-gradient(transparent 0 33px,#dfe7ee 33px 34px);transform:rotate(-.6deg)}
+.note::before,.page::before{content:"";position:absolute;top:-9px;left:50%;width:88px;height:20px;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--m) 55%,#fff);opacity:.85;border-radius:2px}
+.note .hand{padding-left:30px;color:var(--m)}
+.hand{font-family:Caveat,cursive;font-size:26px;line-height:1.3}
+.who{font-size:14px;color:#5b6a60;padding-left:30px}
+.today{background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--hink) 14%,transparent);box-shadow:0 14px 30px -22px rgba(20,35,58,.5);border-radius:16px;padding:20px;display:grid;gap:14px;align-content:start}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nums div{background:color-mix(in srgb,var(--blue) 9%,transparent);border-radius:12px;padding:10px 12px}
+.nums b{display:block;font-family:Outfit,sans-serif;font-size:30px;line-height:1.05}
+.nums span{font-size:13px;color:var(--mute)}
+.sec{padding-block:30px}
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:18px}
+.mute{color:var(--mute);font-size:14px}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:20px 14px;padding-top:8px}
+.page{position:relative;background:var(--paper);color:var(--pink);border:0;border-radius:4px 4px 10px 4px;padding:12px 12px 12px;display:grid;gap:5px;text-align:left;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 18px -14px rgba(0,0,0,.55);transition:transform .15s}
+.page:nth-child(3n){transform:rotate(.5deg)}
+.page:nth-child(3n+1){transform:rotate(-.4deg)}
+.page:hover{transform:translateY(-3px) rotate(0)}
+.page::before{width:56px;height:16px;top:-7px}
+.page svg{width:100%;height:auto;display:block}
+.page b{font-family:Outfit,sans-serif;font-size:16px;font-weight:600;line-height:1.2}
+.page .lv{font-size:13px;color:#5b6a60}
+.page.l5{box-shadow:0 0 0 2px var(--gold),0 10px 18px -12px rgba(160,110,0,.7)}
+.page.l5::before{background:var(--gold)}
+.page.locked{background:transparent;color:var(--mute);border:1.5px dashed var(--line);box-shadow:none;cursor:default;transform:none}
+.page.locked::before{display:none}
+.page.locked .lv{color:var(--mute)}
+.meter{display:flex;gap:4px}
+.meter i{width:12px;height:6px;border-radius:3px;background:#e2e7e1}
+.meter i.on{background:var(--m)}
+.page.l5 .meter i.on{background:var(--gold)}
+.fade{position:absolute;top:10px;right:10px;background:var(--bad);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px}
+.seen{position:absolute;top:10px;left:10px;background:var(--good);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px}
+.walk{max-width:760px;margin:0 auto;padding-block:24px;display:grid;gap:16px}
+.prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--m);border-radius:99px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px);display:grid;gap:16px;box-shadow:0 18px 40px -30px rgba(0,0,0,.6)}
+.plate{position:relative;background:var(--paper);border-radius:8px;padding:10px;box-shadow:inset 0 0 0 1px #e6ebe4}
+.plate::after{content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--m) 25%,transparent);border-radius:4px;pointer-events:none}
+.plate svg{width:100%;max-height:300px;display:block}
+.ph{margin:0;background:var(--paper);border-radius:8px;padding:8px;box-shadow:0 10px 24px -18px rgba(0,0,0,.6);display:grid;gap:6px}
+.ph img{width:100%;max-height:380px;object-fit:contain;border-radius:4px;display:block;background:#eef1ea}
+.ph figcaption,.ph figcaption a{font-size:13px;color:#5b6a60}
+.pimg{width:100%;aspect-ratio:120/92;object-fit:cover;border-radius:3px;display:block}
+.call{display:grid;gap:6px;justify-items:start}.call.big{justify-items:center;text-align:center}.call.big .play{font-size:20px;padding:16px 28px}.ccr{font-size:13px;color:var(--mute)}.callcard{display:grid;gap:10px;justify-items:center;border-left:0;padding:36px 20px}.callcard .ccr{color:#5b6a60}.play.on{outline:3px solid var(--blue)}
+.spot{position:relative;z-index:40;box-shadow:0 0 0 4px var(--yel),0 0 0 100vmax rgba(10,14,30,.55)!important;border-radius:14px}
+.tour{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(460px,calc(100% - 24px));background:var(--card);color:var(--ink);border-radius:18px;padding:18px;display:grid;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.35);border-top:6px solid var(--yel)}
+.tdots{display:flex;gap:5px}.tdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tdots i.on{background:var(--yel2)}
+.tip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--yel) 22%,var(--card));border:1px solid var(--yel2);border-radius:14px;padding:10px 14px;font-size:15px}
+.cimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px}
+.clue{background:var(--paper);color:var(--pink);border-radius:8px;padding:24px;font-size:19px;line-height:1.5;border-left:6px solid var(--m)}
+.kind{font-size:14px;color:var(--mute);font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:54px;text-align:left;font-weight:700;cursor:pointer}
+.opt:hover{border-color:var(--m);background:color-mix(in srgb,var(--m) 6%,var(--card))}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.inp{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.fb{border-radius:16px;padding:16px;display:grid;gap:10px}
+.fb.ok{background:color-mix(in srgb,var(--good) 11%,var(--card));border:1.5px solid var(--good)}
+.fb.no{background:color-mix(in srgb,var(--bad) 8%,var(--card));border:1.5px solid var(--bad)}
+.fb .hand{color:var(--m)}
+:root[data-theme=dark] .fb .hand{color:color-mix(in srgb,var(--m) 55%,#fff)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fb .hand,:root:not([data-theme=light]) .choice .hand{color:color-mix(in srgb,var(--m) 55%,#fff)}}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cmp div{background:var(--paper);color:var(--pink);border-radius:8px;padding:8px;text-align:center;font-weight:700;font-size:14px}
+.cmp svg{width:100%;display:block}
+ul.marks{margin:0;padding-left:20px;display:grid;gap:4px}
+.setup{max-width:1000px;margin:0 auto;padding-block:28px;display:grid;gap:24px}
+.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.choice{position:relative;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:16px;text-align:left;cursor:pointer;display:grid;gap:6px;align-content:start}
+.choice:hover{border-color:var(--yel2)}
+.choice[aria-pressed=true]{border-color:var(--yel2);box-shadow:inset 0 0 0 2px var(--yel)}
+.choice b{font-family:Outfit,sans-serif;font-size:18px}
+.mentors .choice{border-top:8px solid var(--c)}
+.mentors .choice[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.mentors .hand{font-size:22px;line-height:1.25;color:var(--c)}
+.journal{display:grid;gap:8px}
+.jrow{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--m);border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.ov{position:fixed;inset:0;background:rgba(5,15,10,.6);display:grid;place-items:center;padding:16px;z-index:10}
+.dlg{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;width:min(560px,100%);max-height:calc(100% - 32px);overflow:auto;display:grid;gap:14px;border-top:8px solid var(--m)}
+.foot{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:20;max-width:calc(100% - 32px);border-left:5px solid var(--yel)}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-bottom:110px}.sky{height:110px}}
+@media(max-width:480px){.mentors{grid-template-columns:minmax(0,1fr)}.kc{display:none}.tbtn{padding:6px 10px}.plate svg{max-height:210px}.ph img{max-height:250px}.opt{padding:10px;font-size:15px}.book{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.nums b{font-size:24px}.hand{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.page,.page:hover{transition:none;transform:none}}
+@media(prefers-reduced-motion:no-preference){.card{animation:up .25s ease-out}@keyframes up{from{transform:translateY(6px);opacity:.6}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1a74b8"/><path d="M9 24c6-1 9-6 13-9 3-2 7-2 9 1l3 1-3 1c0 5-4 9-10 10-5 1-9-1-12-4z" fill="#fff"/><circle cx="28" cy="16" r="1.4" fill="#1a74b8"/></svg><h1>Feather &amp; Field</h1></div>
+  <div class="meta" id="meta"></div>
+</div></header>
+<main id="app"></main>
+<div class="wrap"><footer class="foot"><span>Designed by Prem Chandran. Built with help from Claude, an AI assistant. Playable prototype of chapter 1, The Void Deck. Photos from Wikimedia Commons, credited on each card. Notebook pages start as sketches and become the photo at Colour. Calls for 14 of the 20 birds; Spot it and Listening mode come later.</span><button class="ghost" type="button" data-a="credits">Credits</button><button class="ghost" type="button" id="reset">Reset progress</button></footer></div>
+<div class="tour" id="tour" role="dialog" aria-labelledby="tourT" hidden></div>
+<div class="ov" id="ov" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" id="dlg" tabindex="-1"></div></div>
+<script>
+{
+const INT=[0,1,3,7,16,35];
+const LV=['Not yet learned','Sketch','Pencil','Ink','Colour','Gilded'];
+const SP=[
+{id:'javan-myna',n:'Javan Myna',sci:'Acridotheres javanicus',c:{body:'#3a3e44',head:'#25282c',belly:'#454950',wing:'#2c2f34',tail:'#222529',beak:'#f2c200',leg:'#f2c200',eye:'#f5d76e'},b:'short',tl:16,m:{crest:1,vent:'#ffffff',wingpatch:'#ffffff'},marks:['Sooty grey-black all over','Yellow bill and legs','White patch flashes in each wing in flight','White under the tail'],clue:'Struts across grass in noisy groups. Sooty grey-black, with a yellow bill and legs and a white flash in each wing as it flies.',pair:['common-myna','Javan Myna is grey-black all over with a small tuft on the forehead. Common Myna is brown with a black head and bare yellow skin behind the eye.']},
+{id:'rock-dove',n:'Rock Dove',sci:'Columba livia',c:{body:'#8b929c',head:'#7b828c',belly:'#959ca6',wing:'#a3aab3',tail:'#6c737c',beak:'#3b3b3b',leg:'#d9655b',eye:'#e07a2f'},b:'dove',tl:14,hr:9,m:{collar:'#5d8f72',wingbars:'#2a2a2a'},marks:['Grey, with a green and purple shine on the neck','Two dark bars across each wing','Pink legs'],clue:'The feral pigeon of hawker centres and HDB ledges: plump and grey, with two dark wing bars and a shiny neck.',pair:['pink-necked-green-pigeon','Rock Dove is grey with dark wing bars and is found on buildings. Pink-necked Green Pigeon is green and lives in fruiting trees.']},
+{id:'house-crow',n:'House Crow',sci:'Corvus splendens',c:{body:'#18191b',head:'#111213',belly:'#1f2023',wing:'#141517',tail:'#111213',beak:'#111111',leg:'#111111',eye:'#3a2a1a'},b:'heavy',tl:18,m:{nape:'#6f7378'},marks:['Black, with a dull grey neck and nape','Slimmer bill than Large-billed Crow','Harsh, flat "kaaw" call'],clue:'A slim black crow with a grey collar, scavenging around food centres and rubbish points.',pair:['large-billed-crow','House Crow has a grey neck and slimmer bill. Large-billed Crow is all black with a thick, arched bill.']},
+{id:'yellow-vented-bulbul',n:'Yellow-vented Bulbul',sci:'Pycnonotus goiavier',c:{body:'#7d6d5c',head:'#6b5d4f',belly:'#f1ede4',wing:'#7a6a58',tail:'#6e5f50',beak:'#1d1d1d',leg:'#3a3a3a',eye:'#2a1d12'},b:'short',tl:17,m:{crest:1,face:'#f4f1e8',mask:'#2b241e',vent:'#f5c518'},marks:['Brown above, whitish below','Pale face with a dark line through the eye','Bright yellow under the tail'],clue:'Bubbly, cheerful calls from garden shrubs. Brown above, pale face with a dark eye line, and bright yellow under the tail.',pair:['eurasian-tree-sparrow','Bulbul is larger with a pale face and yellow under the tail. Tree Sparrow is small with a chestnut cap and a black cheek spot.']},
+{id:'spotted-dove',n:'Spotted Dove',sci:'Spilopelia chinensis',c:{body:'#a08a7e',head:'#9a9aa6',belly:'#c8a9a0',wing:'#8f7a68',tail:'#7f6d60',beak:'#3a3a3a',leg:'#c8615b',eye:'#e0873a'},b:'dove',tl:20,hr:9,m:{collar:'#1c1c1c',spots:1},marks:['Pinkish-brown dove','Black half-collar dotted with white spots','Long tail with white corners'],clue:'A pinkish-brown dove with a black collar full of white dots, often in pairs on footpaths and grass.',pair:['zebra-dove','Spotted Dove is larger with a black, white-dotted collar. Zebra Dove is small and finely barred black and white on the neck and sides.']},
+{id:'asian-koel',n:'Asian Koel',sci:'Eudynamys scolopaceus',c:{body:'#141a2b',head:'#10141f',belly:'#161c2c',wing:'#121827',tail:'#10141f',beak:'#b9c7a3',leg:'#555555',eye:'#d0201a'},b:'short',tl:28,m:{},marks:['Male glossy blue-black, female brown with pale spots','Bright red eye','Pale greenish bill','Long tail'],clue:'Heard far more than seen: a loud, rising "ko-EL, ko-EL" before dawn from a leafy tree.',pair:['asian-glossy-starling','Asian Koel is larger with a long tail and pale bill. Asian Glossy Starling is smaller, short-tailed, with a black bill, and moves in flocks.']},
+{id:'collared-kingfisher',n:'Collared Kingfisher',sci:'Todiramphus chloris',c:{body:'#2a9aa8',head:'#2f8fb0',belly:'#ffffff',wing:'#2fa3c4',tail:'#2c86b0',beak:'#1d1d1d',leg:'#555555',eye:'#1a1a1a'},b:'long',tl:14,hr:12,m:{collar:'#ffffff',face:'#ffffff'},marks:['Turquoise-blue above, clean white below','White collar around the neck','Heavy black bill'],clue:'A loud, laughing "kek-kek-kek" from a lamp post or wire. Blue above, white below, with a white collar.',pair:['white-throated-kingfisher','Collared Kingfisher is white below with a black bill. White-throated Kingfisher has a chocolate-brown head and belly and a big red bill.']},
+{id:'olive-backed-sunbird',n:'Olive-backed Sunbird',sci:'Cinnyris jugularis',c:{body:'#8a9a3a',head:'#7f8e35',belly:'#f6d21b',wing:'#7d8c34',tail:'#2b2b2b',beak:'#1d1d1d',leg:'#333333',eye:'#1a1a1a'},b:'curved',tl:11,s:.72,m:{face:'#2a2f6b'},marks:['Tiny, olive above and bright yellow below','Long, down-curved bill','Male has a dark metallic blue throat'],clue:'Tiny and fast, hovering at flowers with a long curved bill. Often builds a hanging nest on balconies.',pair:['common-tailorbird','Sunbird is yellow below with a long curved bill. Tailorbird is pale below with a rusty cap and a cocked-up tail.']},
+{id:'black-naped-oriole',n:'Black-naped Oriole',sci:'Oriolus chinensis',c:{body:'#f7d21c',head:'#f8d51f',belly:'#f9db2c',wing:'#2a2a2a',tail:'#f0c514',beak:'#e0708a',leg:'#444444',eye:'#a31f1f'},b:'short',tl:16,m:{mask:'#111111'},marks:['Bright golden yellow','Black band from the eye round the back of the head','Pink bill'],clue:'A flash of gold in the treetops and a fluty, liquid whistle.',pair:['common-iora','Oriole is larger and all bright yellow with a black band round the head. Iora is small, greenish above, with white wing bars.']},
+{id:'eurasian-tree-sparrow',n:'Eurasian Tree Sparrow',sci:'Passer montanus',c:{body:'#9a7653',head:'#8a4f2a',belly:'#e3dccf',wing:'#8b6744',tail:'#7c5d40',beak:'#222222',leg:'#9b7b5c',eye:'#1a1a1a'},b:'short',tl:12,s:.78,m:{cap:'#8a4f2a',cheekwhite:1,cheek:1,bib:1,wingbars:'#ffffff'},marks:['Chestnut cap','White cheek with a black spot','Small black bib'],clue:'Small brown bird chirping in groups at void decks and kopitiams, picking up crumbs.',pair:['yellow-vented-bulbul','Tree Sparrow is small with a chestnut cap and black cheek spot. Bulbul is larger with a pale face and yellow under the tail.']},
+{id:'zebra-dove',n:'Zebra Dove',sci:'Geopelia striata',c:{body:'#a39a8c',head:'#9fb0c2',belly:'#d7c8bf',wing:'#998e7e',tail:'#8d8273',beak:'#5a6b8a',leg:'#c8857b',eye:'#cfd8e6'},b:'dove',tl:18,hr:8,s:.8,m:{bars:1},marks:['Small and slim','Fine black-and-white barring on neck and sides','Blue-grey face'],clue:'A small, slim dove walking on grass with a soft, bubbling coo. Prized for its song.',pair:['spotted-dove','Zebra Dove is small and finely barred. Spotted Dove is larger with a black collar full of white dots.']},
+{id:'common-myna',n:'Common Myna',sci:'Acridotheres tristis',c:{body:'#7a5a3e',head:'#1d1a17',belly:'#8a6a4c',wing:'#6a4d35',tail:'#2a221c',beak:'#f2c200',leg:'#f2c200',eye:'#8a5a1a'},b:'short',tl:15,m:{eyeskin:'#f2c200',vent:'#ffffff',wingpatch:'#ffffff'},marks:['Warm brown body, black head','Bare yellow skin behind the eye','Yellow bill and legs'],clue:'Like a Javan Myna but brown, with a black head and a yellow patch of skin around the eye.',pair:['javan-myna','Common Myna is brown with a black head and yellow eye skin. Javan Myna is grey-black all over.']},
+{id:'oriental-magpie-robin',n:'Oriental Magpie-Robin',sci:'Copsychus saularis',c:{body:'#16171a',head:'#121316',belly:'#ffffff',wing:'#16171a',tail:'#121316',beak:'#111111',leg:'#333333',eye:'#1a1a1a'},b:'thin',tl:24,up:1,m:{wingstripe:'#ffffff'},marks:['Male glossy black above and on the breast','White belly and a white stripe on the wing','Tail often cocked up'],clue:'Black and white with its tail cocked up, singing a rich, varied song from a rooftop at dawn.',pair:['white-breasted-waterhen','Magpie-Robin is a small perching songbird with a white wing stripe. Waterhen is a long-legged walker with a white face and breast and rusty under the tail.']},
+{id:'white-throated-kingfisher',n:'White-throated Kingfisher',sci:'Halcyon smyrnensis',c:{body:'#6b3a1f',head:'#6a3519',belly:'#6f3a1d',wing:'#1f8fd6',tail:'#1f8fd6',beak:'#d4231c',leg:'#d4231c',eye:'#1a1a1a'},b:'long',tl:14,hr:12,m:{face:'#ffffff'},marks:['Chocolate-brown head and belly','White throat and breast','Bright electric-blue back','Big red bill'],clue:'Electric blue flashes as it flies from a perch over a canal; a shrill, whinnying call.',pair:['collared-kingfisher','White-throated Kingfisher has a brown head and belly and a red bill. Collared Kingfisher is white below with a black bill.']},
+{id:'pink-necked-green-pigeon',n:'Pink-necked Green Pigeon',sci:'Treron vernans',c:{body:'#7aa53a',head:'#9ba7a8',belly:'#a3bf54',wing:'#6b8f34',tail:'#6f7a7c',beak:'#8fa3a3',leg:'#d9655b',eye:'#c9302c'},b:'dove',tl:14,hr:9,m:{collar:'#d98aa8',breast:'#f08a32'},marks:['Green pigeon','Male: pinkish neck and orange breast','Female: plain green'],clue:'A green pigeon feeding quietly in fruiting trees; the male has a pink neck and orange breast.',pair:['rock-dove','Green Pigeon is green and lives in fruiting trees. Rock Dove is grey with dark wing bars.']},
+{id:'asian-glossy-starling',n:'Asian Glossy Starling',sci:'Aplonis panayensis',c:{body:'#13221d',head:'#10201b',belly:'#16261f',wing:'#122520',tail:'#10201b',beak:'#111111',leg:'#222222',eye:'#d0201a'},b:'short',tl:13,m:{},marks:['Glossy greenish-black','Red eye','Short tail; young birds streaked below','Noisy flocks'],clue:'Noisy flocks of glossy dark birds with red eyes roosting together in roadside trees.',pair:['asian-koel','Starling is smaller, short-tailed, with a black bill. Koel is larger with a long tail and a pale bill.']},
+{id:'large-billed-crow',n:'Large-billed Crow',sci:'Corvus macrorhynchos',c:{body:'#141518',head:'#0f1012',belly:'#18191c',wing:'#121316',tail:'#0f1012',beak:'#0d0d0d',leg:'#111111',eye:'#2a1d12'},b:'heavy',tl:20,s:1.08,hr:12,m:{},marks:['All black, no grey collar','Thick, arched bill','Deeper "kaw" than House Crow'],clue:'A big, all-black crow with a heavy, arched bill, often near parks and forest edges.',pair:['house-crow','Large-billed Crow is all black with a thick bill. House Crow has a grey neck.']},
+{id:'common-iora',n:'Common Iora',sci:'Aegithina tiphia',c:{body:'#9fb52a',head:'#a6ba2c',belly:'#f6dc2a',wing:'#2b2b2b',tail:'#2b2b2b',beak:'#3a4a6a',leg:'#5a6a7a',eye:'#1a1a1a'},b:'short',tl:12,s:.78,m:{wingbars:'#ffffff'},marks:['Small, yellow below and greenish above','Two white wing bars on dark wings','Long whistled call'],clue:'A small yellow-and-green bird searching leaves in the canopy, giving a long whistle.',pair:['black-naped-oriole','Iora is small, greenish above, with white wing bars. Oriole is larger and all bright yellow with a black band round the head.']},
+{id:'common-tailorbird',n:'Common Tailorbird',sci:'Orthotomus sutorius',c:{body:'#8a9c55',head:'#b5612e',belly:'#efeadf',wing:'#7f924b',tail:'#7f924b',beak:'#3a3a3a',leg:'#c89a8a',eye:'#7a5a2a'},b:'thin',tl:18,up:1,s:.72,m:{cap:'#b5612e',face:'#efeadf'},marks:['Tiny, olive-green above, pale below','Rusty-red cap','Long tail held cocked up'],clue:'A tiny bird in bushes, repeating a loud "chee-yup" over and over. Sews leaves together to make its nest.',pair:['olive-backed-sunbird','Tailorbird is pale below with a rusty cap and cocked tail. Sunbird is yellow below with a long curved bill.']},
+{id:'white-breasted-waterhen',n:'White-breasted Waterhen',sci:'Amaurornis phoenicurus',c:{body:'#3b4148',head:'#3b4148',belly:'#ffffff',wing:'#3a3f45',tail:'#3a3f45',beak:'#c8d23a',leg:'#e2c22a',eye:'#c9302c'},b:'short',tl:9,legs:20,m:{face:'#ffffff',vent:'#c0622b'},marks:['Slate grey above','White face and breast','Rusty-orange under the short tail','Long yellow legs'],clue:'Walks along canals and drains, jerking its short tail to flash rusty orange. Loud croaking chorus at dusk.',pair:['oriental-magpie-robin','Waterhen is a long-legged walker with a white face. Magpie-Robin is a small perching songbird with a white wing stripe.']}
+];
+const BY=Object.fromEntries(SP.map(p=>[p.id,p]));
+const PH={
+'javan-myna':['Lip Kee Yap','CC BY-SA 2.0','Javan_Myna_(Acridotheres_javanicus).jpg','Singapore'],
+'rock-dove':['Charles J. Sharp','CC BY-SA 4.0','Rock_dove_(Columba_livia).jpg','Portugal'],
+'house-crow':['Anton Croos','CC BY-SA 4.0','House_Crow_(Corvus_splendens)1.JPG','Sri Lanka'],
+'yellow-vented-bulbul':['Lip Kee Yap','CC BY-SA 2.0','Yellow-vented_Bulbul_(Pycnonotus_goiavier)_-_Flickr_-_Lip_Kee_(7).jpg','Sungei Buloh, Singapore'],
+'spotted-dove':['Lip Kee Yap','CC BY-SA 2.0','Spotted_dove_(Streptopelia_chinensis)_-_Flickr_-_Lip_Kee_(1).jpg','Singapore Botanic Gardens'],
+'asian-koel':['J.M. Garg','CC BY-SA 3.0','Asian_Koel_(Eudynamys_scolopacea)-_Male_close_up_in_Kolkata_I_IMG_7568.jpg','Kolkata, India'],
+'collared-kingfisher':['JJ Harrison','CC BY-SA 3.0','Todiramphus_chloris_2_-_Laem_Phak_Bia.jpg','Thailand'],
+'olive-backed-sunbird':['Lip Kee Yap','CC BY-SA 2.0','Olive-backed_Sunbird_male_(Cinnyris_jugularis)_on_Heliconia_-_Flickr_-_Lip_Kee.jpg','Singapore Botanic Gardens'],
+'black-naped-oriole':['Lip Kee Yap','CC BY-SA 2.0','Black-naped_Oriole_(Oriolus_chinensis)_-_Flickr_-_Lip_Kee_(1).jpg','Singapore'],
+'eurasian-tree-sparrow':['GerifalteDelSabana','CC BY-SA 4.0','Eurasian_tree_sparrow_3.jpg','Kuala Lumpur, Malaysia'],
+'zebra-dove':['Lip Kee Yap','CC BY-SA 2.0','Zebra_Dove_(Geopelia_striata),_Sungei_Buloh_Reserve,_Singapore.jpg','Sungei Buloh, Singapore'],
+'common-myna':['Dick Daniels','CC BY-SA 3.0','Common_Myna_RWD.jpg','Cape Town, South Africa'],
+'oriental-magpie-robin':['Lip Kee Yap','CC BY-SA 2.0','Copsychus_saularis_(male)_-Bangadesh-8.jpg','Dhaka, Bangladesh'],
+'white-throated-kingfisher':['Lip Kee Yap','CC BY-SA 2.0','White-throated_Kingfisher_(Halcyon_smyrnensis_perpulchra)_-_Flickr_-_Lip_Kee_(4).jpg','Changi, Singapore'],
+'pink-necked-green-pigeon':['JJ Harrison','CC BY-SA 4.0','Treron_vernans_male_-_Kent_Ridge_Park.jpg','Kent Ridge Park, Singapore'],
+'asian-glossy-starling':['Lip Kee Yap','CC BY-SA 2.0','Asian_Glossy_Starling_(Aplonis_panayensis_strigata).jpg','Johor Bahru, Malaysia'],
+'large-billed-crow':['Francisco Restivo','CC BY 2.0','Corvus_macrorhynchos_Tokyo_4.jpg','Tokyo, Japan'],
+'common-iora':['Doug Janson','CC BY-SA 3.0','Aegithina_tiphia-20080910B.jpg','Singapore'],
+'common-tailorbird':['Charles J. Sharp','CC BY-SA 4.0','Common_tailorbird_(Orthotomus_sutorius_guzuratus)_male_Kerala.jpg','Kerala, India'],
+'white-breasted-waterhen':['Lip Kee Yap','CC BY-SA 2.0','White-breasted_Waterhen_(Amaurornis_phoenicurus)_-_Flickr_-_Lip_Kee_(4).jpg','Sungei Buloh, Singapore']
+};
+const LIC={'CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/'};
+const src=p=>`photos/${p.id}.jpg`;
+const credit=p=>{const c=PH[p.id];return `Photo: ${esc(c[0])} · <a href="${LIC[c[1]]}" target="_blank" rel="noopener">${c[1]}</a> · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[2])}" target="_blank" rel="noopener">source</a>`};
+const photo=(p,quiz)=>`<figure class="ph"><img src="${src(p)}" alt="${quiz?'A bird to identify':esc(p.n)}"><figcaption>${credit(p)}</figcaption></figure>`;
+const CALL={
+'asian-koel':['L. Shyamal','CC BY-SA 3.0','KoelMale.ogg'],
+'black-naped-oriole':['L. Shyamal','CC BY-SA 3.0','Blacknapedoriole.ogg'],
+'common-iora':['Sudipto Roy (xeno-canto)','CC BY-SA 3.0','Aegithina tiphia - Common Iora XC125847.ogg'],
+'common-myna':['Sudipto Roy (xeno-canto)','CC BY-SA 3.0','Acridotheres tristis - Common Myna XC129571.ogg'],
+'common-tailorbird':['Shyamal','CC BY 3.0','TailorBird.ogg'],
+'eurasian-tree-sparrow':['Derek Paulo (xeno-canto)','CC BY-SA 4.0','Passer montanus - Eurasian Tree Sparrow XC347806.mp3'],
+'house-crow':['Iamsalin','CC BY-SA 4.0','House crow, Corvus splendens.ogg'],
+'large-billed-crow':['an unnamed Wikimedia Commons contributor','CC BY-SA 2.5','Corvus macrorhynchos 2005-07-10.ogg'],
+'oriental-magpie-robin':['T. R. Shankar Raman','CC BY-SA 4.0','TRSR OMRobin.ogg'],
+'rock-dove':['Marie-Lan Taÿ Pamart (xeno-canto)','CC BY-SA 4.0','Columba livia - Rock Dove XC541143.mp3'],
+'spotted-dove':['Ianbu','CC BY-SA 3.0','斑鴿咧叫的聲.ogg'],
+'white-breasted-waterhen':['L. Shyamal','CC BY-SA 3.0','AmaurornisPhoenicurusCall.ogg'],
+'white-throated-kingfisher':['Vis M','CC BY-SA 4.0','White-throated kingfisher 01.wav'],
+'zebra-dove':['L. Shyamal','CC0','Zebra dove calls.ogg']
+};
+Object.assign(LIC,{'CC BY-SA 2.5':'https://creativecommons.org/licenses/by-sa/2.5/','CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/','CC0':'https://creativecommons.org/publicdomain/zero/1.0/'});
+const ccredit=p=>{const c=CALL[p.id];return `Recording: ${esc(c[0])} · <a href="${LIC[c[1]]}" target="_blank" rel="noopener">${c[1]}</a> · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[2])}" target="_blank" rel="noopener">source</a> · trimmed to 9 seconds`};
+const player=(p,big)=>CALL[p.id]?`<div class="call${big?' big':''}"><button type="button" class="${big?'btn':'ghost'} play" data-play="${p.id}" aria-label="Play call">▶ ${big?'Play the call':'Hear its call'}</button><span class="ccr">${ccredit(p)}</span></div>`:`<p class="mute">Call recording coming soon for this bird.</p>`;
+const AU=new Audio();AU.preload='none';
+AU.addEventListener('ended',()=>document.querySelectorAll('.play.on').forEach(b=>{b.classList.remove('on');b.textContent=b.textContent.replace('■ Stop','▶ Play again')}));
+function playCall(b){const id=b.dataset.play,on=b.classList.contains('on');document.querySelectorAll('.play.on').forEach(x=>{x.classList.remove('on');x.textContent=x.textContent.replace('■ Stop','▶ Play again')});if(on){AU.pause();return}AU.src=`calls/${id}.mp3`;AU.currentTime=0;AU.play().then(()=>{b.classList.add('on');b.textContent='■ Stop'}).catch(()=>toast('Could not play the call. Check your volume and try again.'))}
+const thumb=p=>`<img class="cimg" src="${src(p)}" alt="${esc(p.n)}">`;
+
+const MENTORS={
+lim:{col:'#b8325a',n:'Auntie Lim Bee Hoon',role:'Retired teacher · wetlands and waders',hi:'Ah, you came! This notebook was mine for forty years. The pages have gone pale, like my memory. Shall we start with the birds on your doorstep?',right:['Correct! See, your eyes are sharper than mine already.','Yes lah, that one. The ink is coming back.','Very good. I remember the first time I saw that one at Kranji.'],wrong:['Never mind, I mixed those two up for years.','Not quite. Look again at the one thing that differs.','Aiyah, close. We will see it again later.'],unsure:['Good, better to say "not sure" than to guess. That is how a real birder works.'],newb:'New page! Read the marks slowly. Tomorrow you will thank yourself.',mast:'Gilded! That page will never fade again. Well, almost never.',fade:'Some pages are going pale. Birds do not disappear, we just stop seeing them.',seen:'You saw it outside! That is worth more than ten cards.',done:'Enough for today. Go and look out of the window.'},
+rahman:{col:'#1f6b43',n:'Encik Rahman Yusof',role:'Former park ranger · forest birds and calls',hi:'Assalamualaikum. My notebook is yours now. Slowly, slowly, the bird teaches you, if you are patient.',right:['Betul. Correct. You are learning to see.','Yes. Patience is paying you back.','Good. The forest will be kinder to you now.'],wrong:['Not this time. Look at the shape before the colour.','Close, but no. The bird will come back; so will this card.','Hmm. Remember the difference, not the answer.'],unsure:['Honest answer. In the forest, "not sure" keeps you careful.'],newb:'A new bird. Notice how it sits, how it moves. Then the colours.',mast:'Gilded. This one you will know even in the rain.',fade:'Some pages are fading. Like a path in the forest, memory needs walking.',seen:'You found it yourself. That is real birding.',done:'Rest now. Tomorrow, listen at dawn.'},
+priya:{col:'#1d5fae',n:'Dr Priya Nair',role:'Vet and photographer · raptors and flight',hi:'Right, let us get going. I will ask you questions; you tell me what you see. Deal?',right:['Correct. What gave it away?','Spot on. Your field marks are getting crisp.','Yes. Next one, quickly.'],wrong:['No. Compare them side by side; which mark did you miss?','Not that one. Think: size first, then markings.','Wrong, but useful. Mistakes tell us what to practise.'],unsure:['Fair. I would rather you say so than guess.'],newb:'New bird. Three marks to remember. Which one would you spot first?',mast:'Gilded. You could teach this one now.',fade:'Some pages are fading. Reviews today will fix that.',seen:'Logged in the field. Excellent, that is real data.',done:'Good session. Go outside and test yourself.'},
+jun:{col:'#b8530a',n:'Jun Tan',role:'University student · urban birds and sound',hi:'hey! ok so this notebook is basically my whole life. no pressure. let us start with the void deck crew',right:['yesss nailed it','correct!! the page just got inkier','ok you are actually good at this'],wrong:['nope, but honestly those two trip everyone up','not quite. check the comparison, it helps','close! it will come back round'],unsure:['respect for saying not sure. guessing is how bad records happen'],newb:'new bird unlocked. this one is a void deck regular',mast:'GILDED. framing this page',fade:'some pages are fading :( quick review?',seen:'you saw it irl!! best feeling',done:'done for today. go touch grass (and look for birds on it)'}
+};
+const BGS={school:['School naturalist','For nature clubs and CCAs.'],newsg:['New to Singapore','Local places and names explained.'],back:['Back to nature','For adult beginners and retirees.'],balcony:['Balcony birder','Birding from your window or void deck.']};
+const KEY='ff-proto-v1';
+let S=null,W=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[^a-z]/g,'');
+function fresh(){return{keeper:'',bg:'school',mentor:'lim',day:1,newDay:0,started:false,sp:Object.fromEntries(SP.map(p=>[p.id,{box:0,due:0,intro:false,seen:false,pri:false}])),journal:[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function st(p){return S.sp[p.id]}
+function lvl(p){const s=st(p);if(!s.intro)return 0;let l=Math.max(1,s.box);const iv=INT[Math.max(1,s.box)],over=S.day-s.due;if(over>iv)l=Math.max(1,l-Math.floor(over/iv));return l}
+function fading(p){const s=st(p);return s.intro&&lvl(p)<Math.max(1,s.box)}
+function dueList(){return SP.filter(p=>st(p).intro&&st(p).due<=S.day).sort((a,b)=>st(a).due-st(b).due)}
+function newList(){const left=SP.filter(p=>!st(p).intro);return[...left.filter(p=>st(p).pri),...left.filter(p=>!st(p).pri)]}
+function M(){return MENTORS[S.mentor]}
+function gray(hex,k){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const l=.3*r+.59*g+.11*b,v=Math.round(255-(255-l)*k);return`rgb(${v},${v},${v})`}
+function bird(p,L){
+  const col=L>=4,c=p.c,m=p.m||{},hr=p.hr||11,sc=p.s||1,tl=p.tl,dx=hr-11;
+  const F=h=>L===1?'none':col?h:gray(h,L===2?.4:.85);
+  const ln=L===1?'#8a948c':L===2?'#7b857d':'#1c2a21',dash=L===1?' stroke-dasharray="3 2"':'';
+  const S1=`stroke="${ln}" stroke-width="1.1"${dash}`;
+  const beaks={short:'M92 35L100 38.5L92 42Z',long:'M91 33.5L114 38L91 42.5Z',heavy:'M91 33Q104 33.5 107 38Q100 41.5 91 43Z',curved:'M92 36Q104 36.5 109 47Q102 40.5 92 39.5Z',thin:'M92 36.5L103 38.5L92 40Z',dove:'M91 36.5L97 38L91 39.8Z'};
+  const tail=p.up?`M44 46L${44-tl*.45} ${46-tl*.85}L${50-tl*.45} ${44-tl*.85}L49 52Z`:`M42 46L${40-tl} ${50+tl*.2}L${40-tl} ${56+tl*.2}L44 55Z`;
+  const lg=p.legs||11;
+  let o=`<g transform="translate(60 50) scale(${sc}) translate(-60 -50)">`;
+  o+=`<path d="M56 66L54 ${66+lg}M64 66L64 ${66+lg}" stroke="${L===1?ln:col?c.leg:gray(c.leg,.8)}" stroke-width="1.8" fill="none"${dash}/>`;
+  o+=`<path d="${tail}" fill="${F(c.tail)}" ${S1}/>`;
+  o+=`<ellipse cx="58" cy="52" rx="24" ry="15" fill="${F(c.body)}" ${S1}/>`;
+  o+=`<ellipse cx="63" cy="58" rx="17" ry="8.5" fill="${F(c.belly)}"/>`;
+  if(m.breast)o+=`<ellipse cx="72" cy="55" rx="9" ry="7.5" fill="${F(m.breast)}"/>`;
+  if(m.vent)o+=`<ellipse cx="42" cy="59" rx="6" ry="4" fill="${F(m.vent)}"/>`;
+  if(m.bars)for(let i=0;i<6;i++)o+=`<path d="M${50+i*5} 44q2 4 0 8" stroke="${L===1?ln:'#1d1d1d'}" stroke-width="1" fill="none" opacity=".55"/>`;
+  o+=`<ellipse cx="52" cy="49" rx="17" ry="9" transform="rotate(-8 52 49)" fill="${F(c.wing)}" ${S1}/>`;
+  if(m.wingpatch)o+=`<ellipse cx="47" cy="52" rx="5" ry="2.6" fill="${F(m.wingpatch)}"/>`;
+  if(m.wingbars)o+=`<path d="M44 50l14-3M45 54l14-3" stroke="${L===1?ln:F(m.wingbars)}" stroke-width="1.6"/>`;
+  if(m.wingstripe)o+=`<ellipse cx="54" cy="50" rx="12" ry="2" transform="rotate(-8 54 50)" fill="${F(m.wingstripe)}"/>`;
+  if(m.nape)o+=`<ellipse cx="74" cy="43" rx="7" ry="10" fill="${F(m.nape)}"/>`;
+  if(m.collar)o+=`<path d="M73 39Q77 47 72 55L67 53Q71 46 69 40Z" fill="${F(m.collar)}"/>`;
+  if(m.spots)for(let i=0;i<4;i++)o+=`<circle cx="${70.5+(i%2)}" cy="${42+i*3}" r=".9" fill="${L===1?'none':'#fff'}"/>`;
+  o+=`<circle cx="82" cy="38" r="${hr}" fill="${F(c.head)}" ${S1}/>`;
+  if(m.crest)o+=`<path d="M76 ${38-hr+1}L79 ${38-hr-6}L83 ${38-hr+1}Z" fill="${F(c.head)}" ${S1}/>`;
+  if(m.cap)o+=`<path d="M${82-hr} 37A${hr} ${hr} 0 0 1 ${82+hr} 37Z" fill="${F(m.cap)}"/>`;
+  if(m.cheekwhite)o+=`<ellipse cx="83" cy="42" rx="6" ry="4.5" fill="${F('#f2f2f2')}"/>`;
+  if(m.face)o+=`<ellipse cx="${86+dx*.5}" cy="43" rx="6.5" ry="5.5" fill="${F(m.face)}"/>`;
+  if(m.eyeskin)o+=`<ellipse cx="${84+dx}" cy="37" rx="4" ry="3" fill="${F(m.eyeskin)}"/>`;
+  if(m.mask)o+=`<path d="M${93+dx} 35L72 33.5L72 38.5L${93+dx} 38.5Z" fill="${F(m.mask)}"/>`;
+  if(m.cheek)o+=`<circle cx="82.5" cy="42" r="2.4" fill="${F('#111111')}"/>`;
+  if(m.bib)o+=`<ellipse cx="88" cy="47.5" rx="3.5" ry="3" fill="${F('#111111')}"/>`;
+  o+=`<circle cx="${86+dx}" cy="36" r="2.2" fill="${L===1?'none':col?c.eye:'#222'}" stroke="${ln}" stroke-width=".8"/>`;
+  o+=`<path d="${beaks[p.b]}" transform="translate(${dx} 0)" fill="${F(c.beak)}" ${S1}/>`;
+  return `<svg viewBox="0 0 120 92" role="img" aria-label="${L?esc(p.n)+', '+LV[L]+' sketch':'Blank page'}"><path d="M14 ${78+Math.max(0,lg-11)}H106" stroke="var(--line)" stroke-width="1.5"/>${L?o+'</g>':'<text x="60" y="52" text-anchor="middle" font-size="26" fill="var(--mute)" font-family="Outfit">?</text>'}</svg>`;
+}
+function sky(){
+  let x=0,r=7,o='';const rnd=()=>(r=r*16807%2147483647)/2147483647;
+  let far='';for(let i=0;i<9;i++){const w=60+rnd()*60,h=40+rnd()*45;far+=`<rect x="${x}" y="${118-h}" width="${w}" height="${h+4}" fill="var(--bldg)"/>`;for(let yy=118-h+8;yy<112;yy+=9)for(let xx=x+8;xx<x+w-8;xx+=11)far+=`<rect x="${xx}" y="${yy}" width="5" height="3" fill="${rnd()<.25?'var(--lit)':'var(--win)'}"/>`;x+=w+40+rnd()*50}
+  const tree=(cx,s)=>`<g transform="translate(${cx} 128) scale(${s})"><path d="M-4 0V-34M4 0V-34M-2 -30L-22 -46M2 -30L20 -48" stroke="var(--trunk)" stroke-width="5" fill="none"/><ellipse cx="0" cy="-58" rx="62" ry="22" fill="var(--t1)"/><ellipse cx="-34" cy="-50" rx="34" ry="15" fill="var(--t2)"/><ellipse cx="30" cy="-52" rx="36" ry="16" fill="var(--t3)"/><ellipse cx="4" cy="-68" rx="38" ry="14" fill="var(--t4)"/></g>`;
+  const perch=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="var(--perch)"><ellipse cx="0" cy="0" rx="7" ry="4.5"/><circle cx="6" cy="-3" r="3"/><path d="M8.5 -3.5l4 1l-4 1z"/><path d="M-6 0l-7 3l1 1.5z"/></g>`;
+  o=`<svg class="sky" viewBox="0 0 1200 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1010" cy="34" r="22" fill="var(--sun)" opacity=".9"/>${far}<path d="M0 108L1200 104" stroke="var(--perch)" stroke-opacity=".5" stroke-width="1.2"/>${tree(170,1.1)}${tree(760,1.3)}${tree(1080,.9)}${perch(420,104,1)}${perch(445,105,.9)}${perch(980,102,1)}${perch(160,63,.9)}<path d="M0 130V122Q300 112 600 120T1200 116V130Z" fill="var(--bg)"/></svg>`;
+  return o;
+}
+function toast(t){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+function renderMeta(){
+  $('#meta').innerHTML=S.started?`<span class="chip kc"><i></i>${esc(S.keeper||'Keeper')} · ${esc(MENTORS[S.mentor].n)}'s notebook</span><span class="chip">Day ${S.day}</span><button class="tbtn" type="button" data-a="day1" title="Prototype only: move time forward">Next day</button><button class="tbtn" type="button" data-a="day7" title="Prototype only: see pages fade">Skip a week</button><button class="tbtn" type="button" data-a="tour">How to play</button>`:'';
+}
+
+const TOUR=[
+ {sel:'.note',t:'Your mentor',d:'Your mentor writes to you here. Their notes change with how you are doing: new birds, fading pages, real sightings.'},
+ {sel:'.today',t:"Today's walk",d:'Each day, tap Start daily walk. You review the birds that are due, then meet up to 5 new ones. It takes about 10 minutes.'},
+ {sel:'.book',t:'Your notebook',d:'Every bird has a page. Answer correctly and the page inks in: Sketch, Pencil, Ink, then Colour, when the real photo appears, and finally Gilded. The dots show how far along it is.'},
+ {sel:'.book',t:'Pages fade',d:'Birds come back for review just before you would forget them. Skip reviews and the page fades a level, with a red Fading badge. One walk fixes it.'},
+ {sel:'.today [data-a=log]',t:'Log what you see',d:'Saw a bird outside? Log it. A bird you know counts as a review and gets a Seen stamp. One you have not learned yet jumps to the front of your new birds.'},
+ {sel:'[data-a=day1]',t:'Prototype controls',d:'Next day and Skip a week move time forward so you can test reviews and fading without waiting. They will not be in the real app.'},
+ {sel:'[data-a=tour]',t:'Ready to start',d:'Replay this tour any time from How to play. Tap Start daily walk to meet your first birds.'}
+];
+let TS=-1;
+function tourStart(){W=null;render();TS=0;tourShow()}
+function tourEnd(){TS=-1;document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));$('#tour').hidden=true;S.toured=true;save()}
+function tourShow(){
+  document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));
+  if(TS<0)return;const st=TOUR[TS],el=document.querySelector(st.sel);
+  if(el){el.classList.add('spot');el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  const t=$('#tour');t.hidden=false;
+  t.innerHTML=`<div class="tdots" aria-hidden="true">${TOUR.map((_,i)=>`<i class="${i===TS?'on':''}"></i>`).join('')}</div><h3 id="tourT">${st.t}</h3><p>${st.d}</p><div class="row" style="justify-content:space-between"><button class="ghost" type="button" data-t="skip">${TS===TOUR.length-1?'Close':'Skip tour'}</button><div class="row">${TS?'<button class="ghost" type="button" data-t="back">Back</button>':''}<button class="btn" type="button" data-t="next">${TS===TOUR.length-1?'Start playing':'Next'}</button></div></div>`;
+  t.querySelector('[data-t=next]').focus({preventScroll:true});
+}
+const TIPS={intro:'New bird. Study the photo, the marks and the call, then tap Got it. You will be quizzed on it at the end of this walk.',quiz:'Name the bird. Not sure? Tap Not sure instead of guessing: it shows the answer and the bird comes back later.',clue:'A description card. Real birding often means naming a bird from how it looks and behaves, not a perfect photo.',call:'A sound-only card. Play the call, as often as you like, then choose the bird.',type:'This page has reached Ink, so now you type the name from memory instead of choosing. Start typing and pick from the list.',fb:'After each answer you see what changed. Wrong answers show the two birds side by side with the one difference to remember.'};
+function tipFor(key){return S.tips&&S.tips[key]?'':`<div class="tip" role="note"><span><b>Tip.</b> ${TIPS[key]}</span><button class="ghost" type="button" data-tip="${key}">Got it</button></div>`}
+function render(){document.documentElement.style.setProperty('--m',MENTORS[S.mentor].col);renderMeta();if(!S.started)return renderSetup();if(W)return renderWalk();renderHome();if(TS>=0)tourShow()}
+function renderSetup(){
+  $('#app').innerHTML=`<div class="wrap setup">
+  <div><h2>Become the notebook's new keeper</h2><p class="mute">Four retiring Island Count volunteers each have a faded field notebook. Choose who you are, then whose notebook you'll carry.</p></div>
+  <label style="display:grid;gap:6px;max-width:420px"><b>Your name</b><input class="inp" id="kname" maxlength="30" placeholder="e.g. Aisha" value="${esc(S.keeper)}"></label>
+  <div style="display:grid;gap:8px"><b>Your background</b><div class="choices">${Object.entries(BGS).map(([k,[t,d]])=>`<button type="button" class="choice" data-bg="${k}" aria-pressed="${S.bg===k}"><b>${t}</b><span class="mute">${d}</span></button>`).join('')}</div></div>
+  <div style="display:grid;gap:8px"><b>Your mentor</b><div class="choices mentors">${Object.entries(MENTORS).map(([k,v])=>`<button type="button" class="choice" style="--c:${v.col}" data-mentor="${k}" aria-pressed="${S.mentor===k}"><b>${esc(v.n)}</b><span class="mute">${esc(v.role)}</span><span class="hand">"${esc(v.hi)}"</span></button>`).join('')}</div></div>
+  <div><button class="btn" type="button" data-a="begin">Open the notebook</button></div></div>`;
+}
+function renderHome(){
+  const due=dueList().length,nw=Math.min(5-S.newDay,newList().length),intro=SP.filter(p=>st(p).intro).length,gold=SP.filter(p=>st(p).box>=4).length,wild=SP.filter(p=>st(p).seen).length,fad=SP.filter(fading).length;
+  const m=M();let note=intro?(fad?m.fade:due?`${due} bird${due>1?'s are':' is'} waiting for you today.`:nw?'All caught up. Ready for some new birds?':'Nothing due today. Use "Next day" to move on, or log a sighting.'):m.hi;
+  if(!intro&&!/[.!?]$/.test(note))note+='.';if(!intro)note+={school:' Bring your nature club along next time.',newsg:' I will explain our local names as we go.',back:' No rush. Ten minutes a day is plenty.',balcony:' Every bird in this chapter can be seen from a window or a void deck.'}[S.bg]||'';
+  $('#app').innerHTML=`<section class="hero">${sky()}<div class="wrap hgrid">
+  <div class="note"><p class="hand">${esc(S.keeper?S.keeper+', '+note.charAt(0).toLowerCase()+note.slice(1):note)}</p><p class="who">— ${esc(m.n)}</p></div>
+  <div class="today"><h2>Today's walk</h2><div class="nums"><div><b>${due}</b><span>reviews due</span></div><div><b>${nw}</b><span>new birds</span></div><div><b>${gold}/20</b><span>colour or gilded</span></div></div>
+  <div class="row"><button class="btn" type="button" data-a="walk" ${due+nw?'':'disabled'}>Start daily walk</button><button class="tbtn" type="button" data-a="log">Log a sighting</button></div>
+  <p style="font-size:14px;opacity:.85">${intro}/20 pages started · ${wild} seen in the wild${fad?` · ${fad} fading`:''}</p></div></div></section>
+  <section class="wrap sec"><div class="shead"><div><h2>Chapter 1: The Void Deck</h2><p class="mute">Pages ink in as you remember each bird: Sketch, Pencil, Ink, Colour, Gilded. Miss reviews and they fade.</p></div></div>
+  <div class="book">${SP.map((p,i)=>{const L=lvl(p),s=st(p);return`<button type="button" class="page l${L}${s.intro?'':' locked'}" ${s.intro?`data-sp="${p.id}"`:'tabindex="-1" aria-disabled="true"'}>${fading(p)?'<span class="fade">Fading</span>':''}${s.seen?'<span class="seen">Seen</span>':''}${L>=4?`<img class="pimg" src="${src(p)}" alt="${esc(p.n)}, photo" loading="lazy">`:bird(p,L)}<b>${s.intro?esc(p.n):'Page '+(i+1)}</b><span class="meter" aria-hidden="true">${[1,2,3,4,5].map(n=>`<i class="${n<=L?'on':''}"></i>`).join('')}</span><span class="lv">${LV[L]}${s.intro?` · review ${s.due<=S.day?'today':'in '+(s.due-S.day)+' d'}`:''}</span></button>`}).join('')}</div></section>
+  <section class="wrap sec" style="padding-top:0"><div class="shead"><div><h2>Field Journal</h2><p class="mute">Your own sightings. A bird you know counts as a review; one you haven't learned jumps to the front of your new birds.</p></div><button class="ghost" type="button" data-a="log">Log a sighting</button></div>
+  <div class="journal">${S.journal.length?S.journal.slice().reverse().map(j=>`<div class="jrow"><b>${j.id?esc(BY[j.id].n):'Mystery bird'}</b><span class="mute">Day ${j.day}${j.place?' · '+esc(j.place):''}</span>${j.note?`<span>${esc(j.note)}</span>`:''}</div>`).join(''):'<p class="mute">No sightings yet. Look out of the window: a Javan Myna is a good first entry.</p>'}</div></section>`;
+}
+function startWalk(){
+  const q=dueList().map(p=>({id:p.id,k:'rev'}));
+  const nw=q.length>40?[]:newList().slice(0,5-S.newDay);
+  nw.forEach(p=>q.push({id:p.id,k:'intro'}));
+  nw.forEach(p=>q.push({id:p.id,k:'rev'}));
+  W={q,i:0,fb:null,re:{},n:{rev:0,ok:0,nw:nw.length}};
+  q.forEach(c=>{if(c.k==='rev'){const s=S.sp[c.id];c.t=s.box>=2?pick(CALL[c.id]?['plate','clue','call','call']:['plate','clue']):'plate';c.mode=s.box>=3?'type':'choice'}});
+  render();
+}
+function optsFor(p){const pool=SP.filter(x=>x.id!==p.id&&x.id!==p.pair[0]);const known=shuffle(pool.filter(x=>st(x).intro)),rest=shuffle(pool.filter(x=>!st(x).intro));return shuffle([p,BY[p.pair[0]],...[...known,...rest].slice(0,2)])}
+function renderWalk(){
+  const c=W.q[W.i];if(!c)return renderEnd();
+  const p=BY[c.id],s=st(p),pct=Math.round(W.i/W.q.length*100);
+  let body;
+  if(c.k==='intro'){
+    body=`<p class="kind">New bird · page ${SP.indexOf(p)+1}</p>${photo(p,false)}<div><h2>${esc(p.n)}</h2><p class="mute"><i>${esc(p.sci)}</i></p></div><ul class="marks">${p.marks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>${esc(p.clue)}</p>${player(p,false)}<p class="hand">${esc(M().newb)} Start with this: ${esc(p.marks[0].toLowerCase())}.</p><div><button class="btn" type="button" data-a="next">Got it</button></div>`;
+  }else{
+    const shown=c.t==='call'?`<p class="kind">Call · which bird is this?</p><div class="clue callcard">${player(p,true)}<p class="mute">Listen first. Play it as often as you like.</p></div>`:c.t==='clue'?`<p class="kind">Shape and behaviour</p><div class="clue">${esc(p.clue.replace(new RegExp(p.n,'gi'),'this bird'))}</div>`:`<p class="kind">Photo · which bird is this?</p>${photo(p,true)}`;
+    let ans;
+    if(W.fb){
+      const f=W.fb;
+      ans=c.mode==='choice'&&c.opts?`<div class="opts">${c.opts.map(o=>`<button type="button" class="opt ${o.id===p.id?'ok':o.id===f.chosen?'no':''}" disabled>${esc(o.n)}</button>`).join('')}</div>`:'';
+      const ch=f.chosen&&BY[f.chosen];
+      ans+=`<div class="fb ${f.ok?'ok':'no'}" role="status"><h3>${f.ok?'Correct: ':f.unsure?'It was ':'It was '}${esc(p.n)}</h3><p class="hand">${esc(f.line)}</p><p>${f.ok?`${f.from===f.to?`Page started in ${LV[f.to]}`:`Ink rises: ${LV[f.from]} → ${LV[f.to]}`}. Next review in ${INT[s.box]} day${INT[s.box]>1?'s':''}.`:`${f.from===Math.max(1,s.box)?`Page stays at ${LV[f.from]}`:`Page drops to ${LV[Math.max(1,s.box)]}`}. You'll see it again at the end of this walk.`}</p>
+      ${!f.ok?`<div class="cmp"><div>${thumb(p)}${esc(p.n)}</div>${ch&&ch.id!==p.id?`<div>${thumb(ch)}You said: ${esc(ch.n)}</div>`:`<div>${thumb(BY[p.pair[0]])}Look-alike: ${esc(BY[p.pair[0]].n)}</div>`}</div><p>${esc(ch&&ch.id!==p.id&&ch.id!==p.pair[0]?p.marks.join('. ')+'.':p.pair[1])}</p>`:''}
+      <div><button class="btn" type="button" data-a="next">Continue</button></div></div>`;
+    }else if(c.mode==='choice'){
+      c.opts=c.opts||optsFor(p);
+      ans=`<div class="opts">${c.opts.map(o=>`<button type="button" class="opt" data-ans="${o.id}">${esc(o.n)}</button>`).join('')}</div><div><button class="ghost" type="button" data-a="unsure">Not sure</button></div>`;
+    }else{
+      ans=`<form id="tf" class="row" style="align-items:stretch"><label for="ta" class="mute" style="width:100%">Type the name from memory (Ink pages and above)</label><input class="inp" id="ta" list="names" autocomplete="off" style="flex:1 1 220px"><datalist id="names">${SP.filter(x=>st(x).intro).map(x=>`<option value="${esc(x.n)}">`).join('')}</datalist><button class="btn" type="submit">Check</button><button class="ghost" type="button" data-a="unsure">Not sure</button></form>`;
+    }
+    body=shown+ans;
+  }
+  $('#app').innerHTML=`<div class="wrap walk"><div class="row" style="justify-content:space-between"><span class="mute">Card ${W.i+1} of ${W.q.length}</span><button class="ghost" type="button" data-a="quit">End walk</button></div><div class="prog"><i style="width:${pct}%"></i></div>${tipFor(c?(W.fb?'fb':c.k==='intro'?'intro':c.t==='call'?'call':c.mode==='type'?'type':c.t==='clue'?'clue':'quiz'):'x')}<div class="card">${body}</div></div>`;
+  const ta=$('#ta');if(ta)ta.focus();
+}
+function answer(id,unsure){
+  const c=W.q[W.i],p=BY[c.id],s=st(p),from=lvl(p),ok=!unsure&&id===p.id;
+  W.n.rev++;
+  if(ok){s.box=Math.min(5,s.box+1);s.due=S.day+INT[s.box];W.n.ok++}
+  else{s.box=unsure?Math.min(s.box,1):Math.max(0,s.box-1);s.due=S.day;if(!W.re[p.id]){W.re[p.id]=1;W.q.push({id:p.id,k:'rev',t:'plate',mode:'choice'})}}
+  const m=M();
+  W.fb={ok,unsure,chosen:id,from:Math.max(1,from),to:lvl(p),line:ok?(s.box===5?m.mast:pick(m.right)):unsure?m.unsure[0]:pick(m.wrong)};
+  save();render();
+  const fb=document.querySelector('.fb');if(fb)fb.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function nextCard(){
+  AU.pause();
+  const c=W.q[W.i];
+  if(c&&c.k==='intro'){const s=S.sp[c.id];if(!s.intro){s.intro=true;s.box=0;s.due=S.day;s.pri=false;S.newDay++}}
+  W.fb=null;W.i++;save();render();window.scrollTo(0,0);
+}
+function renderEnd(){
+  $('#app').innerHTML=`<div class="wrap walk"><div class="card"><h2>Walk complete</h2><div class="nums" style="color:var(--ink)"><div style="background:var(--leaf2)"><b>${W.n.rev}</b><span>cards answered</span></div><div style="background:var(--leaf2)"><b>${W.n.ok}</b><span>correct</span></div><div style="background:var(--leaf2)"><b>${W.n.nw}</b><span>new birds</span></div></div><p class="hand">${esc(M().done)}</p><div class="row"><button class="btn" type="button" data-a="home">Back to the notebook</button></div><p class="mute">Prototype: press "Next day" at the top to bring tomorrow's reviews forward.</p></div></div>`;
+}
+function openDlg(html){const d=$('#dlg');d.innerHTML=html;$('#ov').hidden=false;d.scrollTop=0;const f=d.querySelector('input,select');(f||d).focus()}
+function closeDlg(){$('#ov').hidden=true;$('#dlg').innerHTML=''}
+function showSpecies(id){
+  const p=BY[id],s=st(p),L=lvl(p);
+  openDlg(`<h2 id="dlgT">${esc(p.n)}</h2><p class="mute"><i>${esc(p.sci)}</i> · ${LV[L]}${s.seen?' · Seen in the wild':''}</p>${photo(p,false)}<p class="mute">Photographed in ${esc(PH[p.id][3])}. In your notebook this page is at ${LV[Math.max(L,1)]}.</p><ul class="marks">${p.marks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>${esc(p.clue)}</p>${player(p,false)}<p><b>Look-alike:</b> ${esc(BY[p.pair[0]].n)}. ${esc(p.pair[1])}</p><p class="mute">Next review ${s.due<=S.day?'today':'in '+(s.due-S.day)+' days'}.</p><div><button class="ghost" type="button" data-a="close">Close</button></div>`);
+}
+function showLog(){
+  openDlg(`<h2 id="dlgT">Log a sighting</h2><form id="lf" style="display:grid;gap:12px"><label style="display:grid;gap:6px"><b>Which bird?</b><select class="inp" id="lsp"><option value="">Mystery bird (not sure)</option>${SP.map(p=>`<option value="${p.id}">${esc(p.n)}${st(p).intro?'':' (not learned yet)'}</option>`).join('')}</select></label><label style="display:grid;gap:6px"><b>Where?</b><input class="inp" id="lpl" maxlength="60" placeholder="e.g. Block 123 void deck, Tampines"></label><label style="display:grid;gap:6px"><b>Note</b><input class="inp" id="lnt" maxlength="120" placeholder="e.g. Two of them, feeding on grass"></label><div class="row"><button class="btn" type="submit">Save sighting</button><button class="ghost" type="button" data-a="close">Cancel</button></div></form>`);
+}
+function saveLog(){
+  const id=$('#lsp').value,place=$('#lpl').value.trim(),note=$('#lnt').value.trim();
+  S.journal.push({day:S.day,id:id||null,place,note});
+  let msg='Saved as a Mystery bird. Your mentor will ask about it later.';
+  if(id){const s=S.sp[id];const first=!s.seen;
+    if(s.intro){s.seen=true;if(s.due<=S.day){s.box=Math.min(5,Math.max(1,s.box+1));s.due=S.day+INT[s.box];msg=(first?M().seen+' ':'')+`Counted as a successful review: the page inks to ${LV[s.box]}.`}else{msg=(first?M().seen+' ':'')+'Stamped "Seen in the wild". It isn\'t due for review yet, so the ink stays the same.'}}
+    else{s.pri=true;msg=`${BY[id].n} moves to the front of your new birds.`}}
+  save();closeDlg();render();toast(msg);
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.bg){S.bg=t.dataset.bg;S.keeper=$('#kname')?.value.trim()||S.keeper;return render()}
+  if(t.dataset.mentor){S.mentor=t.dataset.mentor;S.keeper=$('#kname')?.value.trim()||S.keeper;return render()}
+  if(t.dataset.play)return playCall(t);
+  if(t.dataset.tip){S.tips=S.tips||{};S.tips[t.dataset.tip]=1;save();return render()}
+  if(t.dataset.t){const v=t.dataset.t;if(v==='next'){if(TS>=TOUR.length-1)return tourEnd();TS++;return tourShow()}if(v==='back'){TS=Math.max(0,TS-1);return tourShow()}return tourEnd()}
+  if(t.dataset.sp)return showSpecies(t.dataset.sp);
+  if(t.dataset.ans&&W&&!W.fb)return answer(t.dataset.ans,false);
+  const a=t.dataset.a;if(!a)return;
+  if(a==='begin'){S.keeper=$('#kname').value.trim();S.started=true;save();render();window.scrollTo(0,0);if(!S.toured)setTimeout(tourStart,300)}
+  else if(a==='tour')tourStart();
+  else if(a==='walk')startWalk();
+  else if(a==='next')nextCard();
+  else if(a==='unsure'&&W&&!W.fb)answer(null,true);
+  else if(a==='quit'||a==='home'){W=null;render();window.scrollTo(0,0)}
+  else if(a==='log')showLog();
+  else if(a==='close')closeDlg();
+  else if(a==='credits')openDlg(`<h2 id="dlgT">Credits</h2><p class="mute">All photos and recordings are from Wikimedia Commons and used under Creative Commons licences. Images were resized and calls trimmed for this prototype.</p><h3>Photos</h3><ul class="marks">${SP.map(p=>`<li><b>${esc(p.n)}</b> (${esc(PH[p.id][3])}). ${credit(p)}</li>`).join('')}</ul><h3>Calls</h3><ul class="marks">${SP.filter(p=>CALL[p.id]).map(p=>`<li><b>${esc(p.n)}</b>. ${ccredit(p)}</li>`).join('')}</ul><div><button class="ghost" type="button" data-a="close">Close</button></div>`);
+  else if(a==='day1'||a==='day7'){S.day+=a==='day1'?1:7;S.newDay=0;W=null;save();render();toast(`Day ${S.day}. ${dueList().length} reviews due.`)}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='lf')return saveLog();
+  if(e.target.id==='tf'&&W&&!W.fb){const v=norm($('#ta').value);if(!v)return;const hit=SP.find(p=>norm(p.n)===v);answer(hit?hit.id:'__typed',false)}
+});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeDlg()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(TS>=0)return tourEnd();if(!$('#ov').hidden)closeDlg()}});
+$('#reset').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.armed){S=fresh();W=null;save();render();b.dataset.armed='';b.textContent='Reset progress'}else{b.dataset.armed='1';b.textContent='Tap again to reset';setTimeout(()=>{b.dataset.armed='';b.textContent='Reset progress'},4000)}});
+function start(d){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  S=(d&&d.sp)?d:(saved&&saved.sp?saved:fresh());
+  window.claude?.hot?.snapshot?.(()=>S);
+  render();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
